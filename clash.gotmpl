@@ -68,64 +68,6 @@ log-level: info
 unified-delay: true
 tcp-concurrent: true
 external-controller: '0.0.0.0:9090'
-tun:
-  enable: false
-  stack: mips
-  auto-route: true
-dns:
-  enable: true
-  cache-algorithm: arc
-  listen: '0.0.0.0:1053'
-  ipv6: true
-  use-hosts: true
-  use-system-hosts: true
-  respect-rules: false
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
-  fake-ip-filter:
-    - '*.lan'
-    - 'localhost'
-    - 'lens.l.google.com'
-    - '*.srv.nintendo.net'
-    - '*.stun.playstation.net'
-    - 'xbox.*.*.microsoft.com'
-    - '*.xboxlive.com'
-    - '*.msftncsi.com'
-    - '*.msftconnecttest.com'
-    - 'time.*.com'
-    - '*.bing.com'
-  default-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
-  nameserver:
-    - https://cloudflare-dns.com/dns-query
-    - https://dns.google/dns-query
-  fallback:
-    - tls://1.1.1.1
-    - tls://8.8.8.8
-    - 'tls://1.0.0.1:853'
-    - 'tls://dns.google:853'
-    - 8.8.8.8
-    - 8.8.4.4
-  proxy-server-nameserver:
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
-  direct-nameserver:
-    - system
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
-  direct-nameserver-follow-policy: false
-  fallback-filter:
-    geoip: true
-    geoip-code: CN
-    geosite:
-      - gfw
-      - youtube
-    domain:
-      - '+.google.com'
-      - '+.facebook.com'
-      - '+.twitter.com'
-      - '+.telegram.org'
 
 proxies:
 {{- range $proxy := $supportedProxies }}
@@ -576,6 +518,20 @@ proxy-groups:
   - { name: 🌏 Auto, type: url-test, proxies: [{{ $proxyNames }}] }
 
 rules:
+  - DOMAIN-SUFFIX, sprintcloud.top, 🎯 Direct
+  - GEOIP, ad, REJECT
+  - GEOSITE, category-ads-all, REJECT
+  - DOMAIN-KEYWORD, Thunder, 🎯 Direct
+  - DOMAIN-KEYWORD, XLLiveUD, 🎯 Direct
+  - DOMAIN-KEYWORD, aria2, 🎯 Direct
+  - DOMAIN-KEYWORD, miner, 🎯 Direct
+  - DOMAIN-KEYWORD, mining, 🎯 Direct
+  - DOMAIN-KEYWORD, monero, 🎯 Direct
+  - DOMAIN-KEYWORD, pool, 🎯 Direct
+  - DOMAIN-KEYWORD, xmr, 🎯 Direct
+  - DOMAIN-KEYWORD, xunlei, 🎯 Direct
+  - DOMAIN-KEYWORD, yunpan, 🎯 Direct
+  - GEOSITE, microsoft, 🪟 Microsoft
   - RULE-SET, Apple, 🍎 Apple
   - RULE-SET, Google, 🔍 Google
   - RULE-SET, Microsoft, 🪟 Microsoft
@@ -597,12 +553,6 @@ rules:
   - RULE-SET, ChinaMax, 🇨🇳 China
   - RULE-SET, Lan, 🎯 Direct
   - GEOIP, CN, 🇨🇳 China
-  - DOMAIN-SUFFIX, sprintcloud.top, 🎯 Direct
-  - DOMAIN, *.bing.com, 🎯 Direct
-  - DOMAIN, *.bing.cn, 🎯 Direct
-  - DOMAIN, *.feishu.cn, 🎯 Direct
-  - DOMAIN, *.feishucdn.com, 🎯 Direct
-  - DOMAIN, *.ibytedapm.com, 🎯 Direct
   - MATCH, 🐠 Final
 
 rule-providers:

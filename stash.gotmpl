@@ -129,6 +129,19 @@ proxy-groups:
   - { name: 🌏 Auto, type: url-test, proxies: [{{ $proxyNames }}], url: 'http://www.gstatic.com/generate_204', interval: 300 }
 
 rules:
+  - DOMAIN-SUFFIX, sprintcloud.top, 🎯 Direct
+  - GEOIP, ad, REJECT
+  - GEOSITE, category-ads-all, REJECT
+  - DOMAIN-KEYWORD, Thunder, 🎯 Direct
+  - DOMAIN-KEYWORD, XLLiveUD, 🎯 Direct
+  - DOMAIN-KEYWORD, aria2, 🎯 Direct
+  - DOMAIN-KEYWORD, miner, 🎯 Direct
+  - DOMAIN-KEYWORD, mining, 🎯 Direct
+  - DOMAIN-KEYWORD, monero, 🎯 Direct
+  - DOMAIN-KEYWORD, pool, 🎯 Direct
+  - DOMAIN-KEYWORD, xmr, 🎯 Direct
+  - DOMAIN-KEYWORD, xunlei, 🎯 Direct
+  - DOMAIN-KEYWORD, yunpan, 🎯 Direct
   - RULE-SET, Apple, 🍎 Apple
   - RULE-SET, Google, 🔍 Google
   - RULE-SET, Microsoft, 🪟 Microsoft
@@ -150,12 +163,6 @@ rules:
   - RULE-SET, ChinaMax, 🇨🇳 China
   - RULE-SET, Lan, 🎯 Direct
   - GEOIP, CN, 🇨🇳 China
-  - DOMAIN-SUFFIX, sprintcloud.top, 🎯 Direct
-  - DOMAIN, *.bing.com, 🎯 Direct
-  - DOMAIN, *.bing.cn, 🎯 Direct
-  - DOMAIN, *.feishu.cn, 🎯 Direct
-  - DOMAIN, *.feishucdn.com, 🎯 Direct
-  - DOMAIN, *.ibytedapm.com, 🎯 Direct
   - MATCH, 🐠 Final
 
 rule-providers:

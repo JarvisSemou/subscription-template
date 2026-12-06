@@ -93,6 +93,7 @@ dns:
     - '*.msftncsi.com'
     - '*.msftconnecttest.com'
     - 'time.*.com'
+    - '*.sprintcloud.top'
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
@@ -585,6 +586,7 @@ proxy-groups:
   - { name: 🌏 Auto, type: url-test, proxies: [{{ $proxyNames }}] }
 
 rules:
+  - DOMAIN-SUFFIX, sprintcloud.top, 🎯 Direct
   - RULE-SET, Apple, 🍎 Apple
   - RULE-SET, Google, 🔍 Google
   - RULE-SET, Microsoft, 🪟 Microsoft

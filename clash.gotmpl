@@ -136,6 +136,7 @@ dns:
     - '*.msftconnecttest.com'
     - 'time.*.com'
     - '*.sprintcloud.top'
+    - '*.xxxnode4xxx.top'
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
@@ -165,6 +166,7 @@ dns:
       - '+.telegram.org'
 hosts:
   '*.sprintcloud.top': [172.66.207.131, 172.64.155.99, 172.66.139.152, 104.29.124.50, 162.159.160.174, 162.159.82.64, 172.66.142.159, 172.66.207.178, 172.66.138.122, 172.64.229.149, 104.24.33.198, 162.159.237.75, 172.67.213.44 ]
+  '*.xxxnode4xxx.top': [172.66.207.131, 172.64.155.99, 172.66.139.152, 104.29.124.50, 162.159.160.174, 162.159.82.64, 172.66.142.159, 172.66.207.178, 172.66.138.122, 172.64.229.149, 104.24.33.198, 162.159.237.75, 172.67.213.44 ]
 
 proxies:{{ if not $supportedProxies }} []{{ end }}
 {{- range $p := $supportedProxies }}
@@ -376,12 +378,15 @@ proxy-groups:
   - { name: 🎮 Game, type: select, proxies: [🚀 Proxy, 🎯 Direct, {{ $proxyNames }}] }
   - { name: 🇨🇳 China, type: select, proxies: [🎯 Direct, 🚀 Proxy, {{ $proxyNames }}] }
   - { name: 🎯 Direct, type: select, proxies: [DIRECT], hidden: true }
+  - { name: ⛔️ Ad Blocking, type: select, proxies: [REJECT, 🎯 Direct, 🌏 Auto]}
   - { name: 🐠 Final, type: select, proxies: [🚀 Proxy, 🎯 Direct, {{ $proxyNames }}] }
   - { name: 🌏 Auto, type: url-test, proxies: [{{ default "REJECT" $proxyNames }}] }
 
 rules:
   - DOMAIN-SUFFIX, sprintcloud.top, 🎯 Direct
   - DOMAIN-SUFFIX, xxxnode4xxx.top, 🎯 Direct
+  - GEOIP, ad, ⛔️ Ad Blocking
+  - GEOSITE, category-ads-all, ⛔️ Ad Blocking
   - RULE-SET, Apple, 🍎 Apple
   - RULE-SET, Google, 🔍 Google
   - RULE-SET, Microsoft, 🪟 Microsoft

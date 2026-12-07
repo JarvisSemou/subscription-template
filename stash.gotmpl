@@ -122,6 +122,8 @@ dns:
       - '+.facebook.com'
       - '+.twitter.com'
       - '+.telegram.org'
+hosts:
+  '*.sprintcloud.top': [172.66.207.131, 172.64.155.99, 172.66.139.152, 104.29.124.50, 162.159.160.174, 162.159.82.64, 172.66.142.159, 172.66.207.178, 172.66.138.122, 172.64.229.149, 104.24.33.198, 162.159.237.75, 172.67.213.44 ]
 
 proxies:
 {{- range $proxy := $supportedProxies }}
@@ -587,6 +589,7 @@ proxy-groups:
 
 rules:
   - DOMAIN-SUFFIX, sprintcloud.top, 🎯 Direct
+  - DOMAIN-SUFFIX, xxxnode4xxx.top, 🎯 Direct
   - RULE-SET, Apple, 🍎 Apple
   - RULE-SET, Google, 🔍 Google
   - RULE-SET, Microsoft, 🪟 Microsoft

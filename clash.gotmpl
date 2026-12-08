@@ -368,6 +368,7 @@ proxies:{{ if not $supportedProxies }} []{{ end }}
 
 proxy-groups:
   - { name: 🚀 Proxy, type: select, proxies: [🌏 Auto, 🎯 Direct, {{ $proxyNames }}] }
+  - { name: GLOBAL, type: select, proxies: [🚀 Proxy, 🎯 Direct, 🌏 Auto, REJECT, {{ $proxyNames }}] }
   - { name: 🍎 Apple, type: select, proxies: [🚀 Proxy, 🎯 Direct, {{ $proxyNames }}] }
   - { name: 🔍 Google, type: select, proxies: [🚀 Proxy, 🎯 Direct, {{ $proxyNames }}] }
   - { name: 🪟 Microsoft, type: select, proxies: [🚀 Proxy, 🎯 Direct, {{ $proxyNames }}] }
